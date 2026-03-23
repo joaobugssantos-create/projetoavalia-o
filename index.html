@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Futebol Total - Portal do Futebol</title>
     <style>
-        /* Reset básico e fonte */
         * {
             margin: 0;
             padding: 0;
@@ -14,43 +13,61 @@
         }
 
         body {
-            background-color: #f0f2f5;
+            background-color: #0a1f12;
+            background-image: radial-gradient(circle at 10% 20%, #1a3f2c 0%, #0a1f12 90%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
 
-        /* container principal */
+        /* CONTAINER PRINCIPAL */
         .container {
-            max-width: 1400px;
-            margin: 0 auto;
+            max-width: 1300px;
+            width: 100%;
             background-color: white;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 30px 30px 20px 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid #ffd966;
         }
 
-        /* BARRA SUPERIOR - TOPO */
+        /* BARRA SUPERIOR */
         .top-bar {
-            background: linear-gradient(135deg, #1a3f2c 0%, #2d5a3e 100%);
-            padding: 15px 30px;
+            background: linear-gradient(145deg, #0b2b1a 0%, #1e4a2f 100%);
+            padding: 20px 35px;
             display: flex;
             align-items: center;
-            gap: 40px;
+            gap: 50px;
             flex-wrap: wrap;
-            border-bottom: 4px solid #ffd966;
+            border-bottom: 5px solid #ffc107;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
         }
 
-        /* campo de pesquisa */
+        /* PESQUISA */
         .search-box {
             display: flex;
             align-items: center;
             background: white;
-            border-radius: 30px;
-            padding: 5px 15px;
-            width: 280px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border-radius: 50px;
+            padding: 5px 20px;
+            width: 300px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1), 0 5px 10px rgba(0,0,0,0.2);
+            border: 2px solid #ffd966;
+            transition: 0.3s;
+        }
+
+        .search-box:focus-within {
+            transform: scale(1.02);
+            border-color: #ffb347;
         }
 
         .search-box input {
             border: none;
             outline: none;
-            padding: 10px 5px;
+            padding: 12px 5px;
             width: 100%;
             font-size: 16px;
             background: transparent;
@@ -60,356 +77,399 @@
             background: transparent;
             border: none;
             cursor: pointer;
-            font-size: 18px;
-            color: #1a3f2c;
+            font-size: 20px;
+            color: #1e4a2f;
+            transition: 0.2s;
         }
 
-        /* menu de navegação */
+        .search-box button:hover {
+            color: #ffc107;
+            transform: scale(1.2);
+        }
+
+        /* MENU COM BOTÕES ESPAÇADOS */
         .nav-menu {
             display: flex;
             gap: 30px;
             flex-wrap: wrap;
-            margin-left: 20px;
+            margin-left: 10px;
         }
 
-        .nav-item {
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
             color: white;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 18px;
+            padding: 12px 25px;
+            border-radius: 60px;
             cursor: pointer;
-            padding: 8px 0;
-            position: relative;
             transition: 0.3s;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            display: inline-block;
+            min-width: 120px;
+            text-align: center;
         }
 
-        .nav-item:hover {
-            color: #ffd966;
-            transform: scale(1.05);
+        .nav-btn:hover {
+            background: #ffc107;
+            color: #0b2b1a;
+            border-color: white;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(255, 193, 7, 0.5);
         }
 
-        .nav-item::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0%;
-            height: 3px;
-            background: #ffd966;
-            transition: 0.3s;
-        }
-
-        .nav-item:hover::after {
-            width: 100%;
-        }
-
-        /* SEÇÃO PRINCIPAL FOTO + TEXTO */
-        .main-section {
+        /* SEÇÃO FOTO + TEXTO */
+        .hero-section {
             display: flex;
-            padding: 40px 30px;
-            gap: 30px;
-            background: linear-gradient(to right, #ffffff, #f9f9f9);
-            border-bottom: 2px solid #ddd;
+            padding: 50px 40px;
+            gap: 40px;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f9f5 100%);
+            border-bottom: 3px solid #ffd966;
         }
 
-        .main-photo {
+        .hero-image {
             flex: 1;
-            max-width: 45%;
+            max-width: 48%;
+            position: relative;
         }
 
-        .main-photo img {
+        .hero-image img {
             width: 100%;
-            height: 350px;
+            height: 380px;
             object-fit: cover;
-            border-radius: 15px;
-            box-shadow: 10px 10px 20px rgba(0,0,0,0.2);
-            border: 3px solid #1a3f2c;
-            transition: 0.3s;
+            border-radius: 25px;
+            box-shadow: 20px 20px 0 #1e4a2f, 0 20px 30px rgba(0,0,0,0.3);
+            border: 4px solid #ffd966;
+            transition: 0.4s;
         }
 
-        .main-photo img:hover {
+        .hero-image img:hover {
             transform: scale(1.02);
-            box-shadow: 15px 15px 25px rgba(0,0,0,0.3);
+            box-shadow: 15px 15px 0 #ffc107, 0 25px 35px rgba(0,0,0,0.3);
         }
 
-        .main-text {
+        .hero-text {
             flex: 1;
-            padding: 20px 10px;
+            padding: 15px 15px 15px 25px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            background: rgba(30, 74, 47, 0.02);
+            border-radius: 30px;
         }
 
-        .main-text h1 {
-            font-size: 2.5rem;
-            color: #1a3f2c;
-            margin-bottom: 20px;
-            border-left: 8px solid #ffd966;
-            padding-left: 20px;
+        .hero-text h1 {
+            font-size: 2.8rem;
+            color: #0b2b1a;
+            margin-bottom: 25px;
+            border-left: 10px solid #ffc107;
+            padding-left: 25px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 0 rgba(255,193,7,0.2);
         }
 
-        .main-text p {
+        .hero-text p {
             font-size: 1.2rem;
-            line-height: 1.8;
-            color: #333;
+            line-height: 1.9;
+            color: #1f2e26;
             text-align: justify;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             font-weight: 400;
         }
 
-        .main-text .destaque {
-            color: #2d5a3e;
+        .hero-text .quote {
+            background: #0b2b1a;
+            color: #ffd966;
+            padding: 20px 25px;
+            border-radius: 50px 50px 50px 0;
+            font-size: 1.3rem;
             font-weight: 600;
-            background: #f0f7f2;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 5px solid #ffd966;
+            border: 2px solid #ffc107;
+            box-shadow: 8px 8px 0 #ffc107;
         }
 
-        /* GALERIA 5 FOTOS PEQUENAS */
-        .gallery-section {
-            padding: 40px 30px;
-            background: #fff;
+        /* CARROSSEL DE 5 FOTOS */
+        .carousel-section {
+            padding: 40px 30px 50px;
+            background: linear-gradient(to top, #eef5ee, white);
+            border-bottom: 2px solid #ccc;
         }
 
-        .gallery-title {
-            font-size: 1.8rem;
-            color: #1a3f2c;
-            margin-bottom: 25px;
+        .carousel-title {
+            font-size: 2rem;
+            color: #1e4a2f;
+            margin-bottom: 30px;
             text-align: center;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            border-bottom: 3px dashed #ffd966;
-            padding-bottom: 10px;
+            letter-spacing: 4px;
+            word-spacing: 8px;
+            background: linear-gradient(45deg, #0b2b1a 30%, #ffc107 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .gallery-grid {
+        .carousel-container {
             display: flex;
             gap: 20px;
-            justify-content: space-between;
+            justify-content: center;
             flex-wrap: wrap;
+            perspective: 1000px;
         }
 
-        .gallery-item {
+        .carousel-item {
             flex: 1;
             min-width: 180px;
-            border-radius: 12px;
+            max-width: 220px;
+            border-radius: 30px 30px 20px 20px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-            transition: 0.3s;
-            background: #1a3f2c;
-            border: 2px solid #ffd966;
+            background: #1e4a2f;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid #ffd966;
+            transform-style: preserve-3d;
         }
 
-        .gallery-item:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+        .carousel-item:hover {
+            transform: rotateY(5deg) rotateX(2deg) scale(1.08);
+            box-shadow: 0 25px 35px rgba(255, 193, 7, 0.5);
+            border-color: white;
         }
 
-        .gallery-item img {
+        .carousel-item img {
             width: 100%;
             height: 150px;
             object-fit: cover;
             display: block;
+            border-bottom: 3px solid #ffc107;
+            transition: 0.5s;
         }
 
-        .gallery-item .legenda {
+        .carousel-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .carousel-caption {
             text-align: center;
-            padding: 12px 5px;
-            font-weight: 600;
+            padding: 15px 5px;
+            font-weight: 700;
             color: white;
-            background: #1a3f2c;
-            font-size: 1rem;
+            background: #1e4a2f;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
         /* RODAPÉ */
         .footer {
-            background: #0f2a1c;
-            color: #ecf0f1;
-            padding: 30px 30px 15px;
-            border-top: 5px solid #ffd966;
+            background: #0a2b18;
+            color: #f0f7f0;
+            padding: 35px 35px 20px;
+            border-top: 6px solid #ffc107;
         }
 
-        .footer-content {
+        .footer-main {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 20px;
+            gap: 25px;
+            margin-bottom: 25px;
         }
 
-        .footer-logo span {
-            font-size: 1.8rem;
-            font-weight: 700;
+        .footer-brand h2 {
+            font-size: 2.2rem;
             color: #ffd966;
             text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 2px;
         }
 
         .footer-links {
             display: flex;
-            gap: 30px;
+            gap: 35px;
             flex-wrap: wrap;
         }
 
         .footer-links a {
-            color: #ecf0f1;
+            color: #cfdec9;
             text-decoration: none;
-            font-size: 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
             transition: 0.3s;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
         }
 
         .footer-links a:hover {
-            color: #ffd966;
-            text-decoration: underline;
+            color: #ffc107;
+            border-bottom-color: #ffc107;
         }
 
         .footer-social {
             display: flex;
-            gap: 15px;
+            gap: 18px;
         }
 
-        .footer-social a {
-            color: white;
-            background: #1a3f2c;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+        .social-icon {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
-            transition: 0.3s;
-            border: 1px solid #ffd966;
+            width: 48px;
+            height: 48px;
+            background: #1e4a2f;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.6rem;
+            transition: 0.4s;
+            border: 2px solid #ffc107;
+            text-decoration: none;
         }
 
-        .footer-social a:hover {
-            background: #ffd966;
-            color: #0f2a1c;
-            transform: rotate(360deg);
+        .social-icon:hover {
+            background: #ffc107;
+            color: #0b2b1a;
+            transform: rotate(360deg) scale(1.1);
+            border-color: white;
         }
 
-        .footer-bottom {
+        .footer-copyright {
             text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #2d5a3e;
-            font-size: 0.95rem;
-            color: #b0c4b3;
+            padding: 20px 0 5px;
+            border-top: 2px solid #1e4a2f;
+            font-size: 1rem;
+            color: #a8c7b3;
         }
 
-        .footer-bottom strong {
+        .footer-copyright strong {
             color: #ffd966;
+            font-size: 1.1rem;
         }
 
-        /* Ajustes responsivos */
-        @media (max-width: 900px) {
-            .main-section {
+        .emoji-footer {
+            margin-top: 8px;
+            font-size: 1.5rem;
+            filter: drop-shadow(0 2px 3px gold);
+        }
+
+        /* responsividade */
+        @media (max-width: 1000px) {
+            .hero-section {
                 flex-direction: column;
             }
-            .main-photo {
+            .hero-image {
                 max-width: 100%;
             }
             .top-bar {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
+                justify-content: center;
+                gap: 20px;
+            }
+            .search-box {
+                width: 100%;
             }
             .nav-menu {
-                margin-left: 0;
-            }
-            .gallery-grid {
                 justify-content: center;
             }
-            .gallery-item {
-                min-width: 160px;
-                flex: 0 1 auto;
+        }
+
+        @media (max-width: 600px) {
+            .nav-btn {
+                font-size: 14px;
+                padding: 8px 15px;
+                min-width: 90px;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- BARRA DO TOPO com pesquisa e botões -->
+        <!-- BARRA SUPERIOR: pesquisa + botões espaçados -->
         <header class="top-bar">
             <div class="search-box">
-                <input type="text" placeholder="Pesquisar...">
+                <input type="text" placeholder="Pesquise times, jogadores...">
                 <button>🔍</button>
             </div>
-            <nav class="nav-menu">
-                <span class="nav-item">⚽ TIME</span>
-                <span class="nav-item">🌍 PAÍSES</span>
-                <span class="nav-item">👥 JOGADORES</span>
-                <span class="nav-item">🏆 TÍTULOS</span>
-            </nav>
+            <div class="nav-menu">
+                <span class="nav-btn">⚽ TIME</span>
+                <span class="nav-btn">🌍 PAÍSES</span>
+                <span class="nav-btn">👥 JOGADORES</span>
+                <span class="nav-btn">🏆 TÍTULOS</span>
+            </div>
         </header>
 
-        <!-- FOTO NO CENTRO ESQUERDO + TEXTO OCUPANDO DIREITA -->
-        <section class="main-section">
-            <div class="main-photo">
-                <!-- imagem de destaque (futebol) -->
-                <img src="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jogador de futebol em campo">
+        <!-- FOTO CENTRO ESQUERDO + TEXTO ATÉ O FINAL DIREITO -->
+        <section class="hero-section">
+            <div class="hero-image">
+                <img src="https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jogador de futebol fazendo embaixadinha">
             </div>
-            <div class="main-text">
-                <h1>Paixão que move o mundo</h1>
+            <div class="hero-text">
+                <h1>O futebol é a arte que une nações</h1>
                 <p>
-                    O futebol é mais que um esporte: é uma linguagem universal. Dos gramados consagrados às peladas de rua, cada drible, gol e defesa carrega histórias de superação e alegria. Neste espaço, celebramos as seleções, os clubes lendários, os craques que fizeram história e as conquistas que emocionaram gerações.
+                    Seja no estádio ou na rua, o som da bola batendo no chão ecoa como uma paixão sem fronteiras. Cada chute, cada defesa, cada gol é um verso dessa poesia em movimento. O Brasil respira futebol, o mundo vibra com ele. Aqui você encontra a alma do esporte: os craques, as seleções, os títulos eternos e as histórias que atravessam gerações.
                 </p>
-                <p class="destaque">
-                    ⚡ Acompanhe estatísticas, curiosidades e os momentos inesquecíveis dos maiores ídolos do esporte bretão. Aqui respiramos futebol o tempo todo!
+                <p class="quote">
+                    "Não é apenas um jogo, é a emoção que faz o coração bater mais forte — 90 minutos de pura vida."
                 </p>
             </div>
         </section>
 
-        <!-- 5 FOTOS PEQUENAS OCUPANDO LARGURA TOTAL (ESQUERDA À DIREITA) -->
-        <section class="gallery-section">
-            <h2 class="gallery-title">⚡ MOMENTOS QUE PARARAM O MUNDO ⚡</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
+        <!-- CARROSSEL COM 5 FOTOS PEQUENAS (esquerda à direita) -->
+        <section class="carousel-section">
+            <h3 class="carousel-title">⚡ MOMENTOS QUE PARAM O MUNDO ⚡</h3>
+            <div class="carousel-container">
+                <div class="carousel-item">
                     <img src="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Bola no gramado">
-                    <div class="legenda">Bola em ação</div>
+                    <div class="carousel-caption">BOLA EM AÇÃO</div>
                 </div>
-                <div class="gallery-item">
-                    <img src="https://images.pexels.com/photos/159106/arena-soccer-stadium-field-game-159106.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Estádio cheio">
-                    <div class="legenda">Estádios lotados</div>
+                <div class="carousel-item">
+                    <img src="https://images.pexels.com/photos/159106/arena-soccer-stadium-field-game-159106.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Estádio Cheio">
+                    <div class="carousel-caption">ESTÁDIOS LOTADOS</div>
                 </div>
-                <div class="gallery-item">
+                <div class="carousel-item">
                     <img src="https://images.pexels.com/photos/3621104/pexels-photo-3621104.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Jogador comemorando">
-                    <div class="legenda">Comemorações</div>
+                    <div class="carousel-caption">COMEMORAÇÃO</div>
                 </div>
-                <div class="gallery-item">
-                    <img src="https://images.pexels.com/photos/47392/pexels-photo-47392.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Torcida vibrante">
-                    <div class="legenda">Torcida apaixonada</div>
+                <div class="carousel-item">
+                    <img src="https://images.pexels.com/photos/47392/pexels-photo-47392.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Torcida">
+                    <div class="carousel-caption">TORCIDA FIEL</div>
                 </div>
-                <div class="gallery-item">
-                    <img src="https://images.pexels.com/photos/358042/pexels-photo-358042.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Troféu e rede">
-                    <div class="legenda">Glória eterna</div>
+                <div class="carousel-item">
+                    <img src="https://images.pexels.com/photos/358042/pexels-photo-358042.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Taça e rede">
+                    <div class="carousel-caption">GLÓRIA ETERNA</div>
                 </div>
             </div>
         </section>
 
-        <!-- RODAPÉ DO SITE -->
+        <!-- RODAPÉ -->
         <footer class="footer">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <span>FUTEBOL TOTAL</span>
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <h2>FUTEBOL TOTAL</h2>
                 </div>
                 <div class="footer-links">
-                    <a href="#">Sobre nós</a>
+                    <a href="#">Início</a>
+                    <a href="#">Notícias</a>
+                    <a href="#">Seleções</a>
                     <a href="#">Contato</a>
-                    <a href="#">Política de privacidade</a>
-                    <a href="#">Anuncie</a>
+                    <a href="#">Privacidade</a>
                 </div>
                 <div class="footer-social">
-                    <a href="#">📘</a>
-                    <a href="#">🐦</a>
-                    <a href="#">📷</a>
-                    <a href="#">▶️</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">▶️</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 <strong>Futebol Total</strong> - Todos os direitos reservados. Feito com ❤️ para os amantes do futebol.</p>
-                <p style="margin-top:8px;">⚽🌍🇧🇷</p>
+            <div class="footer-copyright">
+                <p>&copy; 2025 <strong>Futebol Total</strong> - Todos os direitos reservados. Desenvolvido com ❤️ para os amantes da bola.</p>
+                <div class="emoji-footer">⚽🌍🏆🇧🇷⚡</div>
             </div>
         </footer>
     </div>
